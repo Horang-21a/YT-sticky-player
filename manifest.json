@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Sticky Player",
+  "version": "2.0",
+  "description": "스크롤 시 유튜브 영상 고정, 드래그 이동 및 모드별 ON/OFF 지원",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Sticky 설정"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
