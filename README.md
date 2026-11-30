@@ -24,6 +24,6 @@ A lightweight Chrome Extension (Manifest V3) that detaches and floats the YouTub
 
 이 프로젝트는 크롬 웹 스토어 등록 전 로컬 개발자 모드로 바로 설치하여 사용할 수 있습니다.
 
-1. 이 레포지토리를 클론하거나 ZIP 파일로 다운로드하여 압축을 해제합니다.
+1. 이 레포지토리를 클론하거나 우측 상단 **`<> Code` → `Download ZIP`**을 눌러 다운로드하고 압축을 해제합니다.
    ```bash
-   git clone [https://github.com/사용자아이디/youtube-sticky-player.git](https://github.com/사용자아이디/youtube-sticky-player.git)
+   git clone [https://github.com/Horang-21a/youtube-sticky-player.git](https://github.com/Horang-21a/youtube-sticky-player.git)
