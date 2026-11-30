@@ -9,50 +9,29 @@
   display: block;
 }
 
-/* body 직속 플로팅 박스 */
+/* body 직속 플로팅 박스 (상단 드래그 바 제거) */
 #yt-sticky-floating-box {
   position: fixed !important;
   z-index: 2147483647 !important;
-  background: #0f0f0f !important;
+  background: #000 !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85) !important;
-  border: 1px solid #333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  resize: both !important; /* 우측 하단 드래그로 크기 조절 가능 */
-  min-width: 280px !important;
-  min-height: 180px !important;
+  min-width: 260px !important;
+  min-height: 146px !important;
 }
 
-/* 마우스 드래그 손잡이 바 */
-#yt-sticky-drag-handle {
-  height: 22px !important;
-  width: 100% !important;
-  background: #222 !important;
-  color: #aaa !important;
-  font-size: 11px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: grab !important;
-  user-select: none !important;
-  flex-shrink: 0 !important;
-  letter-spacing: 2px;
-}
-
-#yt-sticky-drag-handle:active {
-  cursor: grabbing !important;
-  background: #333 !important;
-  color: #fff !important;
-}
-
-/* 플레이어가 들어갈 내부 영역 */
+/* 플레이어가 들어갈 내부 영역 (100% 꽉 채움) */
 #yt-sticky-player-wrap {
   position: relative !important;
   width: 100% !important;
-  height: calc(100% - 22px) !important;
-  flex-grow: 1 !important;
+  height: 100% !important;
+  cursor: grab !important;
+}
+
+#yt-sticky-floating-box.is-dragging #yt-sticky-player-wrap {
+  cursor: grabbing !important;
 }
 
 /* 내부 플레이어 및 비디오 크기 100% 강제 맞춤 */
@@ -65,3 +44,22 @@
   top: 0 !important;
   position: relative !important;
 }
+
+/* 8방향 크기 조절 핸들 공통 스타일 */
+.yt-sticky-resizer {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  background: transparent !important;
+}
+
+/* 상·하·좌·우 변 */
+.yt-sticky-resizer.n { top: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize !important; }
+.yt-sticky-resizer.s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize !important; }
+.yt-sticky-resizer.w { top: 8px; bottom: 8px; left: 0; width: 6px; cursor: ew-resize !important; }
+.yt-sticky-resizer.e { top: 8px; bottom: 8px; right: 0; width: 6px; cursor: ew-resize !important; }
+
+/* 4개 모서리 */
+.yt-sticky-resizer.nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nwse-resize !important; }
+.yt-sticky-resizer.ne { top: 0; right: 0; width: 10px; height: 10px; cursor: nesw-resize !important; }
+.yt-sticky-resizer.sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: nesw-resize !important; }
+.yt-sticky-resizer.se { bottom: 0; right: 0; width: 10px; height: 10px; cursor: nwse-resize !important; }
